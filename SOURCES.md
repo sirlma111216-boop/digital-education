@@ -48,10 +48,27 @@
 - ZEP QUIZ: https://quiz.zep.us/ · 가이드: https://docs.channel.io/zepquiz/ko
 - Blooket: https://www.blooket.com/
 
-### 바이브 코딩 (확인일: 2026-11-19)
-- Canva Code: https://www.canva.com/newsroom/news/Canva-Code/
-- Google AI Studio Build 문서: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
-- Lovable: https://lovable.dev/ · Replit: https://replit.com/ · Cursor: https://cursor.com/
+### Canva와 단계별 바이브 코딩 (12차시 확인일: 2026-11-30)
+- Canva 창업자 회고: Fusion Books에서 출발한 문제 해결: https://www.canva.com/newsroom/news/melanie-perkins-21-questions-part-1/
+- Canva 기업 소개: https://www.canva.com/about/
+- Canva 교육 자료와 학습 라이브러리: https://www.canva.com/education/teaching-resources/
+- Canva 교육 콘텐츠 템플릿: https://www.canva.com/templates/?group=education
+- Canva Code 공식 도움말: https://www.canva.com/help/canva-code/
+- Canva Education 자격 안내: https://www.canva.com/education/eligibility-guidelines/
+- Google AI Studio Build 공식 문서: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+- Claude Artifacts 공식 도움말: https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them
+- ChatGPT Canvas 프로토타이핑 공식 안내: https://openai.com/business/learn/prototyping-with-canvas-in-chatgpt/
+- Gemini Canvas 공식 소개: https://gemini.google/overview/canvas/
+- Lovable 공식 문서: https://docs.lovable.dev/introduction/welcome
+- Replit Agent 공식 문서: https://docs.replit.com/features/agent/overview
+- Bolt 프로젝트 제작 흐름: https://support.bolt.new/get-started/project-lifecycle
+- v0 공식 문서: https://v0.app/docs
+- Cursor 공식 문서: https://cursor.com/docs
+- Claude Code 공식 문서: https://code.claude.com/docs/en/overview
+- OpenAI Codex 공식 소개: https://openai.com/codex/
+- Google Antigravity 공식 문서: https://antigravity.google/docs/overview
+- 수업 참고 화면: 사용자 제공 Canva 학습 라이브러리 캡처 2장 (`public/assets/sessions/12/`). 필터·활동 예시는 캡처 기준이며, 계정과 시점에 따라 달라질 수 있습니다.
+- 도구의 장단점과 수업별 선택 경로는 공식 기능에 근거한 수업 제작 관점의 설명입니다. 가격·사용 한도는 숫자로 고정하지 않고 계정의 최신 안내를 확인하도록 했습니다.
 
 ### 표준 / 프레임워크
 - ISTE Standards: https://iste.org/standards
