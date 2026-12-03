@@ -27,8 +27,8 @@ export const courseSchedule: CourseScheduleItem[] = [
   { week: 8, sessionId: "08", title: "학교 안 팀즈의 활용 사례", date: null, mode: "추후 안내", status: "예정" },
   { week: 9, sessionId: "09", title: "원노트 소개와 교육적 활용 예시", date: null, mode: "추후 안내", status: "예정" },
   { week: 10, sessionId: "10", title: "MS365의 다른 앱들과 수업용 퀴즈 앱", date: null, mode: "추후 안내", status: "예정" },
-  { week: 11, sessionId: "11", title: "바이브 코딩 개요와 캔바 코드로 만드는 첫 앱", date: null, mode: "추후 안내", status: "예정" },
-  { week: 12, sessionId: "12", title: "바이브 코딩 솔루션, Google AI Studio 실습과 교육적 활용", date: null, mode: "추후 안내", status: "예정" },
+  { week: 11, sessionId: "11", title: "바이브 코딩의 흐름과 도구 선택, Canva로 만드는 첫 앱", date: null, mode: "추후 안내", status: "예정" },
+  { week: 12, sessionId: "12", title: "Google AI Studio로 만드는 학습 앱과 교육적 활용", date: null, mode: "추후 안내", status: "예정" },
 ];
 
 /** Format a schedule date for display; null → 일정 추후 안내. */
