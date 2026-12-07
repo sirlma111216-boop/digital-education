@@ -419,6 +419,20 @@
   color: var(--color-on-primary);
   border-bottom: 2px solid color-mix(in srgb, var(--color-on-primary) 60%, transparent);
 }
+.theory-card--highlight .prose a {
+  color: var(--color-on-primary);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+.theory-card--highlight .prose a:hover,
+.theory-card--highlight .prose a:focus-visible {
+  color: var(--color-on-primary);
+  text-decoration-thickness: 3px;
+}
+.theory-card--highlight .prose code {
+  color: var(--color-ink);
+  background-color: var(--color-surface-card);
+}
 .theory-card__figures {
   display: flex;
   flex-direction: column;

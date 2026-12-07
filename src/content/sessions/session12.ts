@@ -39,7 +39,7 @@ export const session12: Session = {
   },
 
   theoryBlocks: [
-    { heading: "필수 실습 — 지진 지도 만들기 연수 안내", variant: "highlight", body: "[지진 지도 만들기 연수 안내](https://earthquake.labbitory.com/)의 **0~10단계를 순서대로** 따라갑니다. 결과물은 ‘지구는 지금 어디서 흔들릴까?’ 지진·판 경계 탐구 지도와 `…netlify.app` 공개 주소입니다. 안내 페이지는 만드는 법이고, 직접 배포한 지도는 완성 앱입니다." },
+    { heading: "필수 실습 — 지진 지도 만들기 연수 안내", variant: "highlight", body: "[연수 안내](https://earthquake.labbitory.com/)의 **0~10단계**를 따라 지진·판 경계 탐구 지도를 만들고, 내 공개 주소로 배포합니다. 안내 페이지는 만드는 법이고 직접 배포한 지도는 완성 앱입니다." },
     { heading: "핵심 흐름 — AI 코딩 도구 → GitHub → 배포 사이트", body: "**Google AI Studio Build**에서 자연어로 React·Vite 앱 코드를 만듭니다 → **GitHub 저장소**에 원본 파일과 변경 기록(커밋)을 보관합니다 → **Netlify**가 `npm run build`를 실행해 `dist`를 만들고 공개 주소로 배포합니다. 수정할 때는 같은 AI Studio 프로젝트에서 고친 뒤 GitHub에 다시 동기화하고 Netlify의 새 배포와 같은 공개 주소의 변경을 확인합니다. 앱은 **USGS 공개 API**에서 지진·판 경계 데이터를 읽습니다. AI는 제작에 쓰지만 완성 앱은 Gemini를 호출하지 않습니다." },
     { heading: "0~2단계 — 준비, 지도, 실제 지진 데이터", body: "0단계에서 AI Studio·GitHub·Netlify에 접근할 수 있는지 확인합니다. **실습 프롬프트 01**을 AI Studio Build의 새 앱 입력창에 넣어 Leaflet 세계지도와 OpenStreetMap 출처를 만듭니다. **2단계부터는 새 앱을 만들지 않고 같은 프로젝트의 대화창**에 이어서 요청합니다. [USGS 최근 7일 GeoJSON](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson)을 직접 열고 **프롬프트 02**로 연결합니다. `geometry.coordinates`는 [경도, 위도, 깊이] 순서입니다. 원 팝업에서 위치·규모·깊이·한국시간과 USGS 링크를 확인하고, 로딩·0건·실패를 구분합니다." },
     { heading: "3~7단계 — 시각화, 필터, 판 경계, 탐구", body: "안내의 **프롬프트 03~07**을 한 번에 하나씩 실행하고 매번 미리보기에서 확인합니다. 규모는 원 크기, 깊이는 원 색으로 표현합니다. 최근 24시간·7일·30일과 최소 규모·깊이 필터를 만들고, 판 경계 레이어와 지진 목록·요약을 추가합니다. 학생은 **지진만 먼저 관찰해 판 경계를 예상**한 뒤 레이어를 켜서 비교합니다. 탐구 질문 다섯 개와 교사용 해설은 고정 콘텐츠로 넣습니다. 원 크기는 피해 반경이 아니고 깊이 색은 위험 등급이 아닙니다." },
