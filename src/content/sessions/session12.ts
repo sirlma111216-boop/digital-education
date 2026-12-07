@@ -118,7 +118,7 @@ export const session12: Session = {
   ],
   sources: [
     { label: "지진 지도 만들기 연수 안내 — 0~10단계", url: "https://earthquake.labbitory.com/", lastVerified: "2026-12-07" },
-    { label: "지진 지도 프로젝트 확장 사례", url: "https://eatyhquake.labbitory.com/", note: "사용자 제공 링크. 현재 접속 확인 대기." },
+    { label: "지진 지도 프로젝트 확장 사례", url: "https://eatyhquake.labbitory.com/" },
     { label: "Google AI Studio Build 공식 안내", url: "https://ai.google.dev/gemini-api/docs/aistudio-build-mode", lastVerified: "2026-12-07" },
     { label: "USGS GeoJSON Summary Feed", url: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php", lastVerified: "2026-12-07" },
     { label: "USGS 판 경계 서비스", url: "https://earthquake.usgs.gov/arcgis/rest/services/eq/map_plateboundaries/MapServer/1", lastVerified: "2026-12-07" },
