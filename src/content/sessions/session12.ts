@@ -44,6 +44,7 @@ export const session12: Session = {
     { heading: "0~2단계 — 준비, 지도, 실제 지진 데이터", body: "0단계에서 AI Studio·GitHub·Netlify에 접근할 수 있는지 확인합니다. **실습 프롬프트 01**을 AI Studio Build의 새 앱 입력창에 넣어 Leaflet 세계지도와 OpenStreetMap 출처를 만듭니다. **2단계부터는 새 앱을 만들지 않고 같은 프로젝트의 대화창**에 이어서 요청합니다. [USGS 최근 7일 GeoJSON](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson)을 직접 열고 **프롬프트 02**로 연결합니다. `geometry.coordinates`는 [경도, 위도, 깊이] 순서입니다. 원 팝업에서 위치·규모·깊이·한국시간과 USGS 링크를 확인하고, 로딩·0건·실패를 구분합니다." },
     { heading: "3~7단계 — 시각화, 필터, 판 경계, 탐구", body: "안내의 **프롬프트 03~07**을 한 번에 하나씩 실행하고 매번 미리보기에서 확인합니다. 규모는 원 크기, 깊이는 원 색으로 표현합니다. 최근 24시간·7일·30일과 최소 규모·깊이 필터를 만들고, 판 경계 레이어와 지진 목록·요약을 추가합니다. 학생은 **지진만 먼저 관찰해 판 경계를 예상**한 뒤 레이어를 켜서 비교합니다. 탐구 질문 다섯 개와 교사용 해설은 고정 콘텐츠로 넣습니다. 원 크기는 피해 반경이 아니고 깊이 색은 위험 등급이 아닙니다." },
     { heading: "8~10단계 — GitHub 저장, Netlify 배포, 다시 수정", body: "**프롬프트 08**로 React·Vite 정적 앱, `npm run build`, `dist`, 비밀값 없음, `netlify.toml`을 점검합니다. AI Studio의 GitHub 동기화로 `earthquake-map` 저장소를 만들고 `package.json`·`index.html`·`src`와 최신 커밋을 확인합니다. Netlify에서 **Git 저장소 가져오기**를 선택하고 브랜치 `main`, 빌드 명령 `npm run build`, 공개 폴더 `dist`를 확인해 배포합니다. `app.netlify.com` 관리 주소와 `…netlify.app` 공개 주소를 구분합니다. 시크릿 창·휴대전화에서 공개 주소를 시험합니다. 10단계에서 수업 문구 하나를 고쳐 GitHub에 다시 반영하고 Netlify 재배포와 기존 기능을 확인합니다." },
+    { heading: "확장 사례 — 배포 후에도 프로젝트는 자란다", body: "10단계에서 문구 하나를 바꾸고 재배포한 경험은 끝이 아니라 시작입니다. 같은 프로젝트를 계속 개선하면 수업용 시제품을 더 완성도 높은 웹앱으로 발전시킬 수 있습니다. [확장 사례 보기](https://eatyhquake.labbitory.com/)를 열어 이번에 만든 지도와 비교해 봅니다. **화면 구성, 데이터 표현, 탐구를 돕는 기능, 사용하기 쉬운 점**을 각각 찾아보고, 그중 내 수업에 필요한 변화 한 가지를 고릅니다. 그 변화를 작은 작업으로 나눠 AI 코딩 도구에 요청하고, GitHub에 커밋한 뒤 배포 사이트에서 확인하는 흐름을 반복합니다. 사례의 모든 기능을 한 번에 따라 만들 필요는 없습니다." },
     { heading: "바이브 코딩 용어 — API, API 키, MCP 서버", body: "**API**는 프로그램이 다른 서비스에 정해진 방식으로 요청하고 응답받는 통로입니다. 이번 앱은 브라우저에서 USGS의 **공개 데이터 API**를 읽습니다. **API 키**는 일부 API가 요구하는 비밀 인증값이지만 이번 USGS 피드에는 필요 없습니다. **MCP(Model Context Protocol) 서버**는 AI 도구에 외부 자료나 실행 기능을 정해진 방식으로 제공하는 연결 지점입니다. 예를 들어 AI 코딩 에이전트가 허용된 도구를 통해 GitHub 자료를 다룰 때 활용될 수 있습니다. 이번 실습은 MCP 서버를 설치·연결하지 않습니다. **GitHub 연동은 코드 저장·배포를 위한 연결**이며 USGS API나 MCP 서버와 역할이 다릅니다." },
     { heading: "지도 해석과 공개 전 점검", body: "USGS 최근 자료는 모든 작은 지진을 빠짐없이 담지 않으며, 짧은 기간의 분포로 미래 지진이나 지역 안전도를 예측할 수 없습니다. 판 경계는 참고 모델입니다. 데이터 출처와 갱신 시각을 표시하고, 학생 개인정보나 비밀값을 코드·저장소에 넣지 않습니다. 프롬프트로 기능을 추가할 때마다 기존 지도·필터·목록도 다시 눌러 **회귀 점검**합니다." },
     { heading: "교육적 활용 — 교사와 학생이 설계자로", body: "11차시에서 익힌 바이브 코딩의 핵심은 문제를 정의하고, 해결책을 설명하며, 결과를 검증하는 데 있습니다. 교사는 지진 분포와 판 경계 탐구를 자기 수업의 목표에 맞게 바꾸고, 학생은 자료를 관찰·예상·비교하며 지도의 한계를 설명합니다. 앱을 만드는 과정에서 프롬프트는 요구사항 명세, 수정 요청은 디버깅의 경험이 됩니다." },
@@ -96,6 +97,7 @@ export const session12: Session = {
   ],
   reflection: [
     "AI Studio, GitHub, Netlify 중 한 곳이 빠지면 공유·수정 과정은 어떻게 달라질까?",
+    "확장 사례와 내가 만든 지도를 비교할 때, 내 수업에 가장 도움이 되는 개선 한 가지는 무엇이며 어떻게 검증할까?",
     "필터를 바꾸자 보이지 않게 된 지진을 ‘지진이 없었다’고 해석하면 왜 안 될까?",
     "이번 앱에서 API는 사용하고 MCP 서버는 사용하지 않은 이유를 설명해 보자.",
   ],
@@ -116,6 +118,7 @@ export const session12: Session = {
   ],
   sources: [
     { label: "지진 지도 만들기 연수 안내 — 0~10단계", url: "https://earthquake.labbitory.com/", lastVerified: "2026-12-07" },
+    { label: "지진 지도 프로젝트 확장 사례", url: "https://eatyhquake.labbitory.com/", note: "사용자 제공 링크. 현재 접속 확인 대기." },
     { label: "Google AI Studio Build 공식 안내", url: "https://ai.google.dev/gemini-api/docs/aistudio-build-mode", lastVerified: "2026-12-07" },
     { label: "USGS GeoJSON Summary Feed", url: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php", lastVerified: "2026-12-07" },
     { label: "USGS 판 경계 서비스", url: "https://earthquake.usgs.gov/arcgis/rest/services/eq/map_plateboundaries/MapServer/1", lastVerified: "2026-12-07" },
