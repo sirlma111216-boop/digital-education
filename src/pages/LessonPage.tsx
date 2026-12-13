@@ -70,6 +70,10 @@ export function LessonPage() {
 
         <section className="lesson-page__card card-canvas">
           <p className="lesson-page__notice">{lesson.notice}</p>
+          <p className="lesson-page__notice">
+            출석 확인: <a href={lesson.attendanceUrl} target="_blank" rel="noopener noreferrer" className="text-link">출석체크</a>
+          </p>
+          <img className="lesson-attendance-qr" src={lesson.attendanceQrUrl} alt="월요일 17시 수업반 출석체크 QR 코드" width="257" height="217" />
           <p className="lesson-page__rule">{PLAYBACK_NOTICE}</p>
 
           {ended && (

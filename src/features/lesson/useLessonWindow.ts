@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { lessonConfig } from "./lessonConfig";
+import { lessonStatusAt, type LessonWindowStatus } from "./lessonWindowTiming";
 
-export type LessonWindowStatus = "disabled" | "before" | "open" | "closed";
+export type { LessonWindowStatus } from "./lessonWindowTiming";
 
 export interface LessonWindow {
   status: LessonWindowStatus;
@@ -18,7 +19,7 @@ function compute(now: number, instructor: boolean): LessonWindow {
   const { startMs, endMs, preview } = lessonConfig.lesson;
   if (instructor && preview && now >= preview.startMs && now < preview.endMs)
     return { status: "open", preview: true, startMs: preview.startMs, endMs: preview.endMs };
-  const status = now < startMs ? "before" : now < endMs ? "open" : "closed";
+  const status = lessonStatusAt(now, startMs, endMs);
   return { status, preview: false, startMs, endMs };
 }
 

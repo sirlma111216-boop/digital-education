@@ -1070,6 +1070,14 @@
   white-space: pre-line;
   color: var(--color-body-strong);
 }
+.lesson-attendance-qr {
+  display: block;
+  width: 257px;
+  max-width: 100%;
+  height: auto;
+  margin: var(--space-md) auto;
+  border-radius: var(--radius-sm);
+}
 .lesson-page__rule {
   padding: var(--space-sm) var(--space-md);
   border-left: 3px solid var(--color-accent-amber);
@@ -1108,6 +1116,8 @@
 }
 .lesson-announce {
   width: min(100%, 480px);
+  max-height: 100%;
+  overflow-y: auto;
   background-color: var(--color-canvas);
   border-radius: var(--radius-xl);
   padding: var(--space-xl);

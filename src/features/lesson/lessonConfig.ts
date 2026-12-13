@@ -5,6 +5,8 @@ export interface ReadyLesson {
   id: string;
   title: string;
   videoUrl: string;
+  attendanceUrl: string;
+  attendanceQrUrl: string;
   startMs: number;
   endMs: number;
   notice: string;
@@ -63,6 +65,20 @@ function check(): LessonConfigResult {
     }
   }
 
+  if (!filled(c.attendanceUrl)) {
+    problems.push("출석체크 주소(attendanceUrl)가 비어 있습니다.");
+  } else {
+    try {
+      const u = new URL(c.attendanceUrl);
+      if (u.protocol !== "https:") problems.push("출석체크 주소는 https:// 로 시작해야 합니다.");
+    } catch {
+      problems.push("출석체크 주소(attendanceUrl)가 올바른 URL이 아닙니다.");
+    }
+  }
+
+  if (!filled(c.attendanceQrUrl) || !c.attendanceQrUrl.startsWith("/assets/lessons/"))
+    problems.push("출석체크 QR 이미지 경로(attendanceQrUrl)가 올바르지 않습니다.");
+
   const startMs = parseKst("시작 시각(startAt)", c.startAt, problems);
   const endMs = parseKst("종료 시각(endAt)", c.endAt, problems);
   if (startMs !== null && endMs !== null && endMs <= startMs)
@@ -85,6 +101,8 @@ function check(): LessonConfigResult {
       id: c.id!.trim(),
       title: c.title!.trim(),
       videoUrl: c.videoUrl!.trim(),
+      attendanceUrl: c.attendanceUrl!.trim(),
+      attendanceQrUrl: c.attendanceQrUrl!.trim(),
       startMs: startMs!,
       endMs: endMs!,
       notice: c.notice!.trim(),

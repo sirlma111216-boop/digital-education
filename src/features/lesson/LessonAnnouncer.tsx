@@ -43,10 +43,10 @@ export function LessonAnnouncer() {
     );
   }
 
-  return <AnnounceDialog id={popupId} title={lesson.title} endMs={endMs} preview={preview} />;
+  return <AnnounceDialog id={popupId} title={lesson.title} attendanceUrl={lesson.attendanceUrl} attendanceQrUrl={lesson.attendanceQrUrl} endMs={endMs} preview={preview} />;
 }
 
-function AnnounceDialog({ id, title, endMs, preview }: { id: string; title: string; endMs: number; preview: boolean }) {
+function AnnounceDialog({ id, title, attendanceUrl, attendanceQrUrl, endMs, preview }: { id: string; title: string; attendanceUrl: string; attendanceQrUrl: string; endMs: number; preview: boolean }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const goRef = useRef<HTMLButtonElement>(null);
@@ -73,6 +73,10 @@ function AnnounceDialog({ id, title, endMs, preview }: { id: string; title: stri
           지금 온라인 수업에 입장할 수 있습니다. 입장 마감은 <strong>{fmtKst(endMs)}</strong>(한국 시간)입니다.
           수업 페이지에서 소리가 나오는지 확인한 뒤 ‘수업 시작’을 눌러 주세요.
         </p>
+        <p className="lesson-announce__text">
+          출석 확인: <a href={attendanceUrl} target="_blank" rel="noopener noreferrer" className="text-link">출석체크</a>
+        </p>
+        <img className="lesson-attendance-qr" src={attendanceQrUrl} alt="월요일 17시 수업반 출석체크 QR 코드" width="257" height="217" />
         <div className="lesson-announce__actions">
           <button
             ref={goRef}

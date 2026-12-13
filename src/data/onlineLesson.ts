@@ -15,6 +15,10 @@ export interface OnlineLessonConfig {
   title: string | null;
   /** 공개 MP4 주소. 예: "https://video.내도메인/lesson-01.mp4" */
   videoUrl: string | null;
+  /** 출석체크 페이지의 HTTPS 주소. 수업 팝업과 수업 페이지에서 같은 링크를 표시합니다. */
+  attendanceUrl: string | null;
+  /** 출석체크 QR 이미지의 사이트 내부 경로. */
+  attendanceQrUrl: string | null;
   /** 수업 안내·입장 시작(한국 시간). 예: "2026-10-20T19:00:00+09:00" */
   startAt: string | null;
   /** 수업 안내·신규 입장 종료(한국 시간). 이미 시청 중인 사람은 끝까지 볼 수 있습니다. */
@@ -29,14 +33,16 @@ export interface OnlineLessonConfig {
 }
 
 export const onlineLesson: OnlineLessonConfig = {
-  id: "lesson-02",
-  title: "디지털교육 비대면 수업",
-  videoUrl: "https://video.labbitory.com/lesson-02.mp4",
-  startAt: "2026-11-23T16:30:00+09:00",
-  endAt: "2026-11-23T18:30:00+09:00",
+  id: "lesson-2026-12-14-monday-1700",
+  title: "월요일 17:00~17:50 수업반 온라인 수업",
+  videoUrl: "https://video.labbitory.com/lesson-2026-12-14.mp4",
+  attendanceUrl: "https://forms.cloud.microsoft/r/MBWXeBwunf",
+  attendanceQrUrl: "/assets/lessons/attendance-2026-12-14.png",
+  startAt: "2026-12-14T16:30:00+09:00",
+  endAt: "2026-12-14T18:30:00+09:00",
   notice:
-    "오후 4시 반부터 6시 반까지만 팝업이 열립니다. 그 시간 안에 모든 학습을 마치시기 바랍니다.\n" +
-    "영상은 약 36분입니다. 늦어도 5시 45분까지는 시작하세요.\n" +
-    "영상의 처음과 끝에 있는 인증을 모두 해야 '출석'으로 인정됩니다.",
-  instructorPreview: { startAt: "2026-11-22T12:00:00+09:00", endAt: "2026-11-23T16:00:00+09:00" },
+    "12월 14일 월요일 17:00~17:50 수업반을 위한 온라인 수업입니다.\n" +
+    "수업 팝업과 입장은 오늘 16:30부터 18:30까지 열립니다.\n" +
+    "출석은 아래 ‘출석체크’ 링크에서 확인해 주세요.",
+  instructorPreview: null,
 };
