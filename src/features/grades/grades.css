@@ -11,6 +11,7 @@
 .grade-dialog .grade-heading button { min-height: 40px; text-decoration: underline; }
 .grade-dialog h2 { margin: 6px 0 18px; font-size: 1.6rem; }
 .grade-dialog input { width:100%; font-size: 1rem; }
+.grade-dialog .grade-management { width:100%; margin-top:12px; }
 .grade-dialog dl { margin:0; }
 .grade-dialog dl div { padding: 16px 0; border-bottom: 1px solid var(--color-hairline); flex-wrap:wrap; }
 .grade-absences { flex-basis:100%; line-height:1.6; padding:10px 12px; background:#fcf1e9; color:#703a23; border-radius:8px; }
