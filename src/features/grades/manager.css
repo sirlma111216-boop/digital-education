@@ -35,5 +35,7 @@
 .gm tbody tr:hover>*{background:#f5f9f7}
 .gm td input{width:76px;padding:7px 3px;text-align:center}
 .gm td select{padding:7px}
+.gm td.gm-dates{min-width:108px;max-width:175px;white-space:normal;word-break:keep-all;text-wrap:pretty}
+.gm-dates small{display:block;color:#984122}
 .gm-scroll p{text-align:center}
 @media(max-width:680px){.gm{padding-top:20px}.gm h1{font-size:26px}.gm-stats{grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.gm-stats button{padding:10px 14px}.gm-stats strong{font-size:21px}.gm nav button{font-size:12px;padding:7px}.gm-bar input{width:100%}.gm .gm-right{margin-left:0}.gm .gm-start{padding:36px 12px}.gm-start h2{font-size:20px}.gm td,.gm th{padding:7px}.gm td input{font-size:16px}}

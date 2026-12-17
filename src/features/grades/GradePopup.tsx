@@ -3,7 +3,7 @@ import { doc, getDocFromServer, onSnapshot } from "firebase/firestore";
 import { useAuth } from "@/hooks/useAuth";
 import { db, auth } from "@/lib/firebase";
 import { useLessonDialogOpen } from "@/features/lesson/LessonAnnouncer";
-import { display, unseal, type Scores } from "./model";
+import { absenceLabel, display, unseal, type Scores } from "./model";
 import "./grades.css";
 
 export default function GradePopup() {
@@ -84,7 +84,14 @@ function GradeDialog({ uid, close }: {uid: string; close: () => void}) {
       {scores ? (
         <div aria-live="polite" className="stack">
           <dl>
-            {display(scores).map((v,i)=><div key={i}><dt>{["출결 성적","과제 성적","기말고사 성적","총점"][i]}</dt><dd>{v}</dd></div>)}
+            {display(scores).map((v,i)=><div key={i}>
+              <dt>{["출결 성적","과제 성적","기말고사 성적","총점"][i]}</dt>
+              <dd>{v}</dd>
+              {i===0 && scores.attendance<50 && <small className="grade-absences">
+                <strong>결석일</strong> {absenceLabel(scores)}
+                {scores.absenceDates && <span>결석 {scores.absenceDates.length}회 · {50-scores.attendance}점 감점</span>}
+              </small>}
+            </div>)}
           </dl>
           <p className="muted">공용 기기에서는 확인 후 로그아웃해 주세요.</p>
           <button className="btn btn-primary" onClick={close}>확인 완료</button>

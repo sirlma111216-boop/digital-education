@@ -40,13 +40,14 @@ function Connected({uid}:{uid:string}) {
         const changed=bound.filter(r=>{
           const old=before.get(r.id);
           return !old || old.owner!==r.owner || old.assignment!==r.assignment || old.final_exam!==r.final_exam ||
-            old.attendance!==r.attendance || old.status!==r.status || old.name!==r.name;
+            old.attendance!==r.attendance || old.status!==r.status || old.name!==r.name ||
+            JSON.stringify(old.absenceDates)!==JSON.stringify(r.absenceDates);
         });
         const packets=await Promise.all(changed.map(async r=>{
           const account=candidates(r).find(a=>a.uid===r.owner);
           if(!account) throw Error();
           const packet=await seal(account.uid,account.email,r.id,r.name,{
-            attendance:r.attendance,assignment:r.assignment===""?null:Number(r.assignment),
+            attendance:r.attendance,absenceDates:r.absenceDates,assignment:r.assignment===""?null:Number(r.assignment),
             finalExam:r.final_exam===""?null:Number(r.final_exam),status:r.status
           });
           return {account,packet};

@@ -12,7 +12,10 @@
 .grade-dialog h2 { margin: 6px 0 18px; font-size: 1.6rem; }
 .grade-dialog input { width:100%; font-size: 1rem; }
 .grade-dialog dl { margin:0; }
-.grade-dialog dl div { padding: 16px 0; border-bottom: 1px solid var(--color-hairline); }
+.grade-dialog dl div { padding: 16px 0; border-bottom: 1px solid var(--color-hairline); flex-wrap:wrap; }
+.grade-absences { flex-basis:100%; line-height:1.6; padding:10px 12px; background:#fcf1e9; color:#703a23; border-radius:8px; }
+.grade-absences strong { margin-right:5px; }
+.grade-absences span { display:block; font-weight:600; }
 .grade-dialog dd { margin:0; font-size: 1.14rem; font-weight:700; font-variant-numeric:tabular-nums; }
 .grade-dialog [role=alert] { color: #913823; }
 .grade-dialog .btn-primary, .grade-reopen.btn { background:#88482f; color:white; }

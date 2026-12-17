@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { fields, readBook, statuses, total, valid, writeBook, type Book, type Field, type Row } from "./ledger";
+import { fields, mergeAbsenceDates, readBook, statuses, total, valid, writeBook, type Book, type Field, type Row } from "./ledger";
+import { absenceLabel, validAbsences } from "./model";
 import type { Online } from "./PortalManager";
 import "./manager.css";
 
@@ -12,7 +13,8 @@ export default function GradeManager({online}:{online?:Online}) {
   const [search,setSearch] = useState("");
   const [busy,setBusy] = useState(false);
   const [message,setMessage] = useState("");
-  const dirty = book && rows.some((r,i)=>r.owner!==book.rows[i].owner || fields.some(k=>r[k]!==book.rows[i][k]));
+  const dirty = book && rows.some((r,i)=>r.owner!==book.rows[i].owner ||
+    JSON.stringify(r.absenceDates)!==JSON.stringify(book.rows[i].absenceDates) || fields.some(k=>r[k]!==book.rows[i][k]));
   const invalid = rows.filter(r=>!valid(r.assignment,20)||!valid(r.final_exam,30));
   useEffect(()=>{
     if (!dirty) return;
@@ -37,8 +39,15 @@ export default function GradeManager({online}:{online?:Online}) {
     try {
       if (file.size > 10*1024*1024) throw Error();
       const b = await readBook(new Uint8Array(await file.arrayBuffer()));
-      setBook(b); setRows(b.rows);
-    } catch { setMessage("파일을 열 수 없습니다. 2026년 2학기 디지털교육 성적대장(버전 3)을 선택하세요."); }
+      if (book && online) {
+        const updated=mergeAbsenceDates(rows,b.rows);
+        setRows(updated);
+        setMessage("결석일 "+updated.reduce((n,r)=>n+r.absent,0)+"건을 확인했습니다. 기존 성적과 연결 계정은 유지됩니다. 서버에 저장해 주세요.");
+      } else {
+        setBook(b); setRows(b.rows);
+      }
+    } catch { setMessage(book ? "명단 또는 출결이 일치하지 않습니다. 기존 기록을 유지했습니다." :
+      "파일을 열 수 없습니다. 2026년 2학기 디지털교육 성적대장(버전 3)을 선택하세요."); }
     finally { setBusy(false); }
   }
   function edit(id:string,field:Field|"owner",value:string) {
@@ -72,7 +81,7 @@ export default function GradeManager({online}:{online?:Online}) {
   const group = rows.filter(r=>!section||r.section===section);
   const missing = group.filter(r=>r.status==="미제출").length;
   const visible = group.filter(r=>(!filter || (filter==="제출완료" && ["제출","기록 누락"].includes(r.status)) || r.status===filter || (filter==="미응시" && !r.final_exam) ||
-    (filter==="점수 오류" && invalid.includes(r))) &&
+    (filter==="결석 있음" && r.attendance<50) || (filter==="점수 오류" && invalid.includes(r))) &&
     (r.name+r.id+r.major).toLowerCase().replace(/\s/g,"").includes(search.toLowerCase().replace(/\s/g,"")));
   function score(r:Row,k:"assignment"|"final_exam",label:string,max:number) {
     return <input aria-label={r.name+" "+label} inputMode="decimal" autoComplete="off" placeholder={k==="final_exam"?"미응시":r.status==="미제출"?"미제출":"—"} value={r[k]}
@@ -100,8 +109,10 @@ export default function GradeManager({online}:{online?:Online}) {
       <div className="gm-bar">
         <input type="search" autoComplete="off" placeholder="이름 · 학번 · 전공 검색" aria-label="수강생 검색" value={search} onChange={e=>setSearch(e.target.value)}/>
         <select aria-label="조회 조건" value={filter} onChange={e=>setFilter(e.target.value)}>
-          <option value="">전체 상태</option><option value="제출완료">과제 제출 전체</option>{[...statuses,"미응시","점수 오류"].map(s=><option key={s}>{s}</option>)}</select>
+          <option value="">전체 상태</option><option value="제출완료">과제 제출 전체</option>{[...statuses,"결석 있음","미응시","점수 오류"].map(s=><option key={s}>{s}</option>)}</select>
         <span>{visible.length}명 표시</span>
+        {online && rows.some(r=>r.attendance<50 && !validAbsences(r)) &&
+          <button disabled={busy} onClick={()=>picker.current?.click()}>결석일 불러오기</button>}
         {online?<button className="gm-right primary" onClick={()=>void publish()} disabled={busy||!!invalid.length}>서버 저장 · 조회 반영</button>:
           <button className="gm-right" disabled={busy} onClick={close}>닫기</button>}
         {!online&&<button className="primary" disabled={busy||!!invalid.length} onClick={()=>void save()}>새 사본 저장</button>}
@@ -113,7 +124,7 @@ export default function GradeManager({online}:{online?:Online}) {
     </>}
     <div role="status">{message}</div>
     {book && <div className="gm-scroll"><table><thead><tr>
-      {["분반","이름 / 학번",...(online?["본인 계정 확인"]:[]),"12/14 월","결석","공결","미기재","출결 / 50","과제 상태","과제 / 20","기말 / 30","총점 / 100"].map(t=><th scope="col" key={t}>{t}</th>)}
+      {["분반","이름 / 학번",...(online?["본인 계정 확인"]:[]),"12/14 월","결석","결석일","공결","미기재","출결 / 50","과제 상태","과제 / 20","기말 / 30","총점 / 100"].map(t=><th scope="col" key={t}>{t}</th>)}
     </tr></thead><tbody>{visible.map(r=><tr key={r.id}>
       <td>{r.section}</td><th scope="row" title={r.major}>{r.name}<small>{r.id}</small></th>
       {online && <td><select aria-label={r.name+" 계정 연결"} value={r.owner||""} disabled={busy}
@@ -121,7 +132,9 @@ export default function GradeManager({online}:{online?:Online}) {
         <option value="">{online.candidates(r).length?"연결 안 함":"일치 계정 없음"}</option>
         {r.owner && !online.candidates(r).some(a=>a.uid===r.owner) && <option value={r.owner}>계정 재확인 필요</option>}
         {online.candidates(r).map(a=><option key={a.uid} value={a.uid}>{a.email}</option>)}</select></td>}
-      <td>{r.dec14}</td><td>{r.absent}</td><td>{r.excused}</td><td>{r.unknown}</td><td>{r.attendance}</td>
+      <td>{r.dec14}</td><td>{r.absent}</td>
+      <td className="gm-dates">{absenceLabel(r)}{r.attendance<50 && <small>{50-r.attendance}점 감점</small>}</td>
+      <td>{r.excused}</td><td>{r.unknown}</td><td>{r.attendance}</td>
       <td><select title={r.note} aria-label={r.name+" 제출 상태"} value={r.status} disabled={busy}
         className={r.status==="미제출"?"warn":""} onChange={e=>edit(r.id,"status",e.target.value)}>
         {statuses.map(s=><option key={s}>{s}</option>)}</select></td>

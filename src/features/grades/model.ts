@@ -1,12 +1,29 @@
 export const term = "2026-2";
-export type Scores = { attendance: number; assignment: number | null; finalExam: number | null; status: string };
+export type Scores = { attendance: number; absenceDates?: string[]; assignment: number | null; finalExam: number | null; status: string };
+type Attendance = Pick<Scores,"attendance"|"absenceDates">;
+
+export function validAbsences({attendance,absenceDates}:Attendance) {
+  return Array.isArray(absenceDates) && attendance===Math.max(0,50-3*absenceDates.length) &&
+    absenceDates.every((day,i) => {
+      if (typeof day!=="string" || !/^2026-\d{2}-\d{2}$/.test(day) || (i>0 && day<=absenceDates[i-1])) return false;
+      const date = new Date(day+"T00:00:00Z");
+      return Number.isFinite(date.getTime()) && date.toISOString().startsWith(day);
+    });
+}
+
+export function absenceLabel(record:Attendance) {
+  if (record.attendance===50) return "—";
+  if (!validAbsences(record)) return "결석일 확인 중";
+  return record.absenceDates!.map(day=>Number(day.slice(5,7))+"월 "+Number(day.slice(8))+"일").join(", ");
+}
 export type Packet = { iv: string; data: string };
 export function clean(value:string) {
   return value.normalize("NFKC").replace(/\s+/gu,"").toLowerCase();
 }
 export function validate(s: Scores) {
   const ok=(n:unknown,max:number)=>typeof n==="number" && Number.isFinite(n) && n>=0 && n<=max;
-  if (!ok(s.attendance,50) || !(s.assignment===null || ok(s.assignment,20)) ||
+  if (!ok(s.attendance,50) || (s.absenceDates!==undefined && !validAbsences(s)) ||
+      !(s.assignment===null || ok(s.assignment,20)) ||
       !(s.finalExam===null || ok(s.finalExam,30)) ||
       !["미제출","제출","미확인","기록 누락"].includes(s.status)) throw Error("score");
   return s;
