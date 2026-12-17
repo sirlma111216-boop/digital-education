@@ -1,0 +1,39 @@
+.gm{width:min(1180px,94%);margin:0 auto;padding:40px 0 64px;color:#20383a;font:15px/1.55 "Malgun Gothic",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;word-break:keep-all}
+.gm *{box-sizing:border-box}
+.gm header,.gm nav,.gm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gm header{justify-content:space-between}
+.gm small{font-size:13px;color:#526967;font-weight:500}
+.gm h1{font-size:34px;margin:4px 0 0;line-height:1.25;letter-spacing:-.06em}
+.gm p{margin:12px 0 22px;color:#546763}
+.gm-lock{border-radius:30px;padding:6px 14px;font-size:13px;background:#e3f0e9;color:#20574a;font-weight:bold}
+.gm button,.gm input,.gm select{border:1px solid #cbd8d3;border-radius:9px;padding:9px 13px;background:white;color:inherit;font:inherit;font-size:14px}
+.gm button,.gm select{cursor:pointer}
+.gm button:hover{border-color:#20756a}
+.gm button:disabled{opacity:.5;cursor:default}
+.gm .primary,.gm button[aria-pressed=true]{background:#18594e;color:#fff;border-color:#18594e;font-weight:600}
+.gm .primary:hover{background:#12483f}
+.gm .gm-start{text-align:center;padding:64px 16px;background:white;border-radius:18px;border:1px solid #d9e3dc;margin-top:32px}
+.gm-start div{display:inline-block;background:#f6efe7;color:#a84829;padding:8px 18px;font-weight:bold;border-radius:8px;font-size:16px}
+.gm-start h2{margin:18px 0 6px;font-size:24px}
+.gm-start .primary{padding:12px 30px;font-size:16px}
+.gm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
+.gm-stats button{text-align:left;border-radius:14px;padding:16px 22px}
+.gm-stats strong{font-size:27px;display:block}
+.gm-stats small{margin-left:4px}
+.gm .warn,.gm [aria-invalid=true]{color:#a14126;background:#fff3ec;border-color:#e6ad96}
+.gm [aria-invalid=true]{outline:2px solid #b33316}
+.gm-right{margin-left:auto}
+.gm .gm-tip,.gm-bar span{font-size:13px;margin:6px 0;color:#586862}
+.gm [role=status],.gm b{color:#9b451f;font-size:14px}
+.gm-scroll{overflow:auto;max-height:65vh;margin-top:12px;border:1px solid #d4dfda;border-radius:12px;background:white}
+.gm table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;white-space:nowrap}
+.gm th,.gm td{border:0;border-bottom:1px solid #edf0eb;padding:9px 10px;text-align:center;background:white;vertical-align:middle}
+.gm thead th{position:sticky;top:0;z-index:2;font-size:13px;background:#e5eeea;color:#274d46}
+.gm tbody th,.gm thead th:nth-child(2){position:sticky;left:0;text-align:left;z-index:1}
+.gm thead th:nth-child(2){z-index:3}
+.gm tbody th small{display:block;font-size:12px}
+.gm tbody tr:hover>*{background:#f5f9f7}
+.gm td input{width:76px;padding:7px 3px;text-align:center}
+.gm td select{padding:7px}
+.gm-scroll p{text-align:center}
+@media(max-width:680px){.gm{padding-top:20px}.gm h1{font-size:26px}.gm-stats{grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.gm-stats button{padding:10px 14px}.gm-stats strong{font-size:21px}.gm nav button{font-size:12px;padding:7px}.gm-bar input{width:100%}.gm .gm-right{margin-left:0}.gm .gm-start{padding:36px 12px}.gm-start h2{font-size:20px}.gm td,.gm th{padding:7px}.gm td input{font-size:16px}}
