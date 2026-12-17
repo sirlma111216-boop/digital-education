@@ -36,10 +36,15 @@ service cloud.firestore {
       allow read: if isSignedIn() && (request.auth.uid == uid || isInstructor());
       allow create: if isSignedIn()
         && request.auth.uid == uid
+        && !request.resource.data.keys().hasAny(['gradeBook2026_2','gradeReport2026_2'])
         && request.resource.data.role == 'student'
         && request.resource.data.blocked == false
         && request.resource.data.email == request.auth.token.get('email', null);
-      allow update: if isInstructor()
+      // Student records only contain an individual encrypted report. The private book belongs to its instructor.
+      allow update: if (isInstructor() && notBlocked()
+          && (!request.resource.data.keys().hasAny(['gradeBook2026_2'])
+              || (request.resource.data.role == 'instructor' && (request.auth.uid == uid
+                  || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['gradeBook2026_2'])))))
         || (isSignedIn() && request.auth.uid == uid
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'studentNumber']));
       allow delete: if isInstructor();
