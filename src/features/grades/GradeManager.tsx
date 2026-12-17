@@ -53,6 +53,34 @@ export default function GradeManager({online}:{online?:Online}) {
   function edit(id:string,field:Field|"owner",value:string) {
     setRows(prev=>prev.map(r=>r.id===id?{...r,[field]:value}:r)); setMessage("");
   }
+  function markPresent(row:Row,day:string) {
+    if (!online || busy || !validAbsences(row) || !row.absenceDates?.includes(day) ||
+        row.absent!==row.absenceDates.length) return;
+    const absenceDates=row.absenceDates.filter(d=>d!==day);
+    const absent=absenceDates.length, attendance=Math.max(0,50-3*absent);
+    if (!confirm(row.section+" · "+row.name+" ("+row.id+")\n"+day+" 결석을 출석으로 정정할까요?\n출결 "+row.attendance+"점 → "+attendance+"점")) return;
+    setRows(prev=>prev.map(r=>r===row ? {...r,absenceDates,absent,attendance,
+      ...(day==="2026-12-14" && r.dec14==="결석" ? {dec14:"출석"} : {})} : r));
+    setMessage("출석으로 정정했습니다. 확인 후 서버에 저장해 주세요.");
+  }
+  function absenceCell(row:Row) {
+    const saved=book?.rows.find(r=>r.id===row.id);
+    const canEdit=online && validAbsences(row) && row.absent===row.absenceDates?.length && row.absent>0;
+    const labels=absenceLabel(row).split(", ");
+    return <td className="gm-dates">
+      {canEdit ? row.absenceDates!.map((day,i)=><button type="button" key={day} disabled={busy}
+        aria-label={row.name+" "+labels[i]+" 출석으로 정정"} title="출석으로 정정"
+        style={{padding:"2px 4px",margin:"1px",color:"#18594e"}}
+        onClick={()=>markPresent(row,day)}>{labels[i]}</button>) : absenceLabel(row)}
+      {row.attendance<50 && <small>{50-row.attendance}점 감점</small>}
+      {online && saved && saved.absent!==row.absent && <button type="button" disabled={busy}
+        onClick={()=>{
+          setRows(prev=>prev.map(r=>r!==row ? r : {...r,absenceDates:saved.absenceDates,
+            absent:saved.absent,attendance:saved.attendance,...(saved.dec14!==undefined ? {dec14:saved.dec14} : {})}));
+          setMessage("");
+        }}>출결 되돌리기</button>}
+    </td>;
+  }
   async function publish() {
     if (!book || !online || invalid.length) return;
     const n=rows.filter(r=>r.owner).length;
@@ -118,6 +146,7 @@ export default function GradeManager({online}:{online?:Online}) {
         {!online&&<button className="primary" disabled={busy||!!invalid.length} onClick={()=>void save()}>새 사본 저장</button>}
       </div>
       {online && <p className="gm-tip"><strong>계정 확인 {rows.filter(r=>r.owner).length} / 65명</strong>　학번과 이름이 일치하는 후보입니다. 본인 이메일인지 확인한 뒤 선택하세요. 미연결 계정은 성적을 볼 수 없습니다.</p>}
+      {online && <p className="gm-tip">결석일을 누르면 해당 날짜를 출석으로 정정할 수 있습니다. 서버에 저장하기 전까지 학생별로 출결을 되돌릴 수 있습니다.</p>}
       <p className="gm-tip">과제 기록이나 사진 누락은 18점입니다. 미제출은 빈칸으로 두었습니다. 제출 상태와 점수는 따로 수정할 수 있습니다.</p>
       {invalid.length ? <button className="warn" onClick={()=>{reset();setFilter("점수 오류");}}>범위를 벗어난 점수 {invalid.length}건 확인하기</button>
         : dirty ? <b>수정한 내용이 있습니다. 닫기 전에 저장하세요.</b>:null}
@@ -133,7 +162,7 @@ export default function GradeManager({online}:{online?:Online}) {
         {r.owner && !online.candidates(r).some(a=>a.uid===r.owner) && <option value={r.owner}>계정 재확인 필요</option>}
         {online.candidates(r).map(a=><option key={a.uid} value={a.uid}>{a.email}</option>)}</select></td>}
       <td>{r.dec14}</td><td>{r.absent}</td>
-      <td className="gm-dates">{absenceLabel(r)}{r.attendance<50 && <small>{50-r.attendance}점 감점</small>}</td>
+      {absenceCell(r)}
       <td>{r.excused}</td><td>{r.unknown}</td><td>{r.attendance}</td>
       <td><select title={r.note} aria-label={r.name+" 제출 상태"} value={r.status} disabled={busy}
         className={r.status==="미제출"?"warn":""} onChange={e=>edit(r.id,"status",e.target.value)}>
