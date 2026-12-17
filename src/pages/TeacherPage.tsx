@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { toFriendlyError } from "@/lib/firebase";
 import { fmtDate } from "@/lib/time";
 import { useSessionVisibility } from "@/hooks/useSessionVisibility";
@@ -40,6 +41,7 @@ export function TeacherPage() {
         <div className="page-head">
           <p className="eyebrow">Teacher · 교수자 화면</p>
           <h1 className="display-lg">교수자 화면</h1>
+          <Link to="/teacher/grades" className="btn btn-primary">성적 관리 →</Link>
           <p className="muted">강의 공개 범위, 공지, MS365 등록 현황, Q&amp;A, 수강생 관리를 한 곳에서 처리합니다.</p>
         </div>
 

@@ -28,3 +28,13 @@ pnpm-debug.log*
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Keep any gradebook, student imports and credentials outside the repository.
+*.sqlite*
+*.db
+*.csv
+*.xlsx
+*.local.json
+*service-account*.json
+*firebase-adminsdk*.json
+**/__pycache__/

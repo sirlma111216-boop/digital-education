@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
  * 실제 차단은 Firestore 보안 규칙(firestore.rules)이 담당한다.
  */
 export function RequireInstructor({ children }: { children: ReactNode }) {
-  const { user, role, loading, configured } = useAuth();
+  const { user, role, loading, configured, blocked, profile } = useAuth();
 
   if (configured && loading) {
     return (
@@ -19,6 +19,6 @@ export function RequireInstructor({ children }: { children: ReactNode }) {
     );
   }
   if (!user) return <Navigate to="/login" replace />;
-  if (role !== "instructor") return <Navigate to="/" replace />;
+  if (!configured || blocked || profile?.id !== user.uid || role !== "instructor") return <Navigate to="/" replace />;
   return <>{children}</>;
 }

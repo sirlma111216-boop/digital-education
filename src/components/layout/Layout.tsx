@@ -1,8 +1,13 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Header } from "./Header";
 import { LessonAnnouncer } from "@/features/lesson/LessonAnnouncer";
 import { Ms365Reminder } from "@/features/board/Ms365Reminder";
+
+// Student lookup is enabled for the current release.
+const GradePopup = import.meta.env.VITE_GRADE_POPUP !== "false"
+  ? lazy(() => import("@/features/grades/GradePopup"))
+  : null;
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -23,6 +28,7 @@ export function Layout() {
       </main>
       <LessonAnnouncer />
       <Ms365Reminder />
+      {GradePopup && <Suspense fallback={null}><GradePopup /></Suspense>}
     </>
   );
 }

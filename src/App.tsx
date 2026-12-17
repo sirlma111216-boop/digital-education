@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { RequireInstructor } from "@/components/auth/RequireInstructor";
@@ -19,6 +20,8 @@ import { BoardPage } from "@/pages/BoardPage";
 import { TeacherPage } from "@/pages/TeacherPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
+const GradeManager = lazy(() => import("./features/grades/PortalManager"));
+
 export function App() {
   return (
     <Routes>
@@ -39,6 +42,13 @@ export function App() {
         <Route path="/account" element={<AccountPage />} />
 
         {/* 교수자 전용 */}
+        <Route path="/teacher/grades" element={
+          <RequireInstructor>
+            <Suspense fallback={<p className="section">성적 관리 화면 준비 중…</p>}>
+              <GradeManager />
+            </Suspense>
+          </RequireInstructor>
+        } />
         <Route
           path="/teacher"
           element={
