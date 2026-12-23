@@ -1,7 +1,14 @@
 {
   "name": "digital-education",
+  "main": "grade-worker.mjs",
+  "durable_objects": {
+    "bindings": [{ "name": "REPORTS", "class_name": "GradeReports" }]
+  },
+  "migrations": [{ "tag": "grade-reports-v1", "new_sqlite_classes": ["GradeReports"] }],
   "compatibility_date": "2026-07-10",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/grades/*"],
     "directory": "./dist",
     "not_found_handling": "single-page-application"
   }
