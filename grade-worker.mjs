@@ -47,9 +47,11 @@ export class GradeReports {
     }
     if (typeof this.project !== "string" || !/^[a-z][a-z0-9-]{4,29}$/.test(this.project))
       return {error:"project_config"};
+    // Workers with our compatibility date require manual mode. Reject every
+    // redirect below instead of following it to a different approval source.
     const response = await fetch("https://firestore.googleapis.com/v1/projects/"+this.project+
       "/databases/(default)/documents/courseSettings/guestGrades2026_2",
-      {headers:{"Cache-Control":"no-cache"},redirect:"error"});
+      {headers:{"Cache-Control":"no-cache"},redirect:"manual",signal:AbortSignal.timeout(8000)});
     if (!response.ok) return {error:"approval_read_"+response.status};
     const value = (await response.json()).fields?.digest?.stringValue;
     if (!isAddress(value)) return {error:"approval_format"};
