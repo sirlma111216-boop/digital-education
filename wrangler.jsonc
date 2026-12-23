@@ -1,6 +1,7 @@
 {
   "name": "digital-education",
   "main": "grade-worker.mjs",
+  "vars": { "GRADE_PROJECT_ID": "digitaledu-ec350" },
   "durable_objects": {
     "bindings": [{ "name": "REPORTS", "class_name": "GradeReports" }]
   },

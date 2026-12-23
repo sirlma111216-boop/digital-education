@@ -17,7 +17,7 @@ export default {
     try {
       const id = env.REPORTS.idFromName("digital-education-2026-2");
       return await env.REPORTS.get(id).fetch(request);
-    } catch { return reply(503); }
+    } catch { return reply(503,{error:"storage_unavailable"}); }
   }
 };
 
@@ -33,23 +33,27 @@ export class GradeReports {
   constructor(ctx, env) {
     this.storage = ctx.storage;
     this.env = env;
+    this.project = env.GRADE_PROJECT_ID;
     this.window = -1;
   }
 
   async approvedDigest() {
-    if (!this.project) {
+    // Deployments bind the public project ID directly. Only local previews
+    // without a binding need a separate static-asset request.
+    if (this.project === undefined) {
       const config = await this.env.ASSETS.fetch(new Request("https://assets.local/grade-project.json"));
       const { project } = await config.json();
-      if (!/^[a-z][a-z0-9-]{4,29}$/.test(project)) throw Error();
       this.project = project;
     }
+    if (typeof this.project !== "string" || !/^[a-z][a-z0-9-]{4,29}$/.test(this.project))
+      return {error:"project_config"};
     const response = await fetch("https://firestore.googleapis.com/v1/projects/"+this.project+
       "/databases/(default)/documents/courseSettings/guestGrades2026_2",
-      {cache:"no-store",redirect:"error",signal:AbortSignal.timeout(6000)});
-    if (!response.ok) throw Error();
+      {headers:{"Cache-Control":"no-cache"},redirect:"error"});
+    if (!response.ok) return {error:"approval_read_"+response.status};
     const value = (await response.json()).fields?.digest?.stringValue;
-    if (!isAddress(value)) throw Error();
-    return value;
+    if (!isAddress(value)) return {error:"approval_format"};
+    return {digest:value};
   }
 
   async fetch(request) {
@@ -68,10 +72,20 @@ export class GradeReports {
     const body = await request.text();
     let payload;
     try { payload = JSON.parse(body); } catch { return reply(400); }
+    try {
+      return await this.handle(path,body,payload,traffic);
+    } catch {
+      return reply(503,{error:"report_unavailable"});
+    }
+  }
+
+  async handle(path,body,payload,traffic) {
     if (path === prefix+"publish") {
       if (++traffic.uploads > 8) return reply(429);
       const digest = await hash(body);
-      if (digest !== await this.approvedDigest()) return reply(403);
+      const approved = await this.approvedDigest().catch(()=>({error:"approval_network"}));
+      if (approved.error) return reply(503,approved);
+      if (digest !== approved.digest) return reply(403);
       if (!Array.isArray(payload) || ![0,65].includes(payload.length)) return reply(400);
       if (!payload.length) {
         await this.storage.delete("batch");
@@ -93,7 +107,10 @@ export class GradeReports {
     let missed=false;
     try {
       const batch = await this.storage.get("batch");
-      if (!batch || batch.digest !== await this.approvedDigest()) return reply(503);
+      if (!batch) return reply(503,{error:"not_published"});
+      const approved = await this.approvedDigest().catch(()=>({error:"approval_network"}));
+      if (approved.error) return reply(503,approved);
+      if (batch.digest !== approved.digest) return reply(503,{error:"refresh_required"});
       const packet = batch.reports[payload.address];
       if (!packet) {
         missed=true;
