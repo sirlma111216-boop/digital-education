@@ -1,0 +1,56 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {lookupGuest,prepareReport,digest,requestGuest} from "./guest.ts";
+import worker,{GradeReports} from "../../../grade-worker.mjs";
+
+test("비로그인 조회, 단일 결과, 게시 승인 및 중지",async t=>{
+  const storage=new Map();
+  storage.put=storage.set;
+  const origin="https://example.org";
+  const env={ASSETS:{fetch:async()=>Response.json({project:"school-test"})}};
+  const object=new GradeReports({storage},env);
+  env.REPORTS={get:()=>object,idFromName:name=>name};
+  let approval="", requests=[];
+  const original=globalThis.fetch;
+  t.after(()=>{globalThis.fetch=original;});
+  globalThis.fetch=async(path,options)=>{
+    if(path.startsWith("https://firestore.googleapis.com/v1/projects/school-test/"))
+      return Response.json({fields:{digest:{stringValue:approval}}});
+    const req=new Request(origin+path,options);
+    req.headers.set("Origin",origin);
+    req.headers.set("Content-Length",String(options.body.length));
+    requests.push(options.body);
+    return worker.fetch(req,env);
+  };
+  const scores={attendance:47,absenceDates:["2026-09-14"],assignment:20,finalExam:null,status:"제출"};
+  const first=await prepareReport("0000000001","가상 학생",scores);
+  const second=await prepareReport("0000000002","TEST Two",{...scores,finalExam:30});
+  const batch=[first,second];
+  for(let i=2;i<65;i++) batch.push({...first,address:await digest("synthetic"+i)});
+  const body=JSON.stringify(batch);
+  assert.doesNotMatch(body,/가상|0000000001|2026-09|attendance|TEST Two/);
+  await assert.rejects(requestGuest("publish",body));
+  approval=await digest(body);
+  assert.deepEqual(await requestGuest("publish",body),{count:65});
+  assert.deepEqual(await lookupGuest("0000000001","가 상학생"),scores);
+  assert.equal((await lookupGuest("0000000002","testtwo")).finalExam,30);
+  assert.deepEqual(Object.keys(JSON.parse(requests.at(-1))),["address"]);
+  assert.doesNotMatch(requests.at(-1),/0000000002|testtwo/);
+  await assert.rejects(lookupGuest("0000000002","가상 학생"),/identity/);
+  await assert.rejects(lookupGuest("0000000001","TEST Two"),/identity/);
+  await assert.rejects(lookupGuest("1","가상 학생"),/identity/);
+  const req=new Request(origin+"/api/grades/lookup",{method:"GET"});
+  assert.equal((await worker.fetch(req,env)).status,405);
+  const ans=await requestGuest("lookup",JSON.stringify({address:first.address}));
+  assert.deepEqual(Object.keys(ans).sort(),["data","iv"]);
+  approval=await digest("[]");
+  await assert.rejects(lookupGuest("0000000001","가상 학생"),/unavailable/);
+  await assert.rejects(requestGuest("publish",body));
+  assert.deepEqual(await requestGuest("publish","[]"),{count:0});
+  assert.equal(storage.has("batch"),false);
+  approval=await digest(body);
+  await requestGuest("publish",body);
+  object.window=Math.floor(Date.now()/60000);
+  for(let i=0;i<8;i++)await assert.rejects(requestGuest("lookup",JSON.stringify({address:await digest("missing"+i)})));
+  await assert.rejects(requestGuest("lookup",JSON.stringify({address:first.address})),/limit/);
+});

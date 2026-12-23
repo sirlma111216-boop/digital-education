@@ -13,8 +13,10 @@ export default function GradeManager({online}:{online?:Online}) {
   const [search,setSearch] = useState("");
   const [busy,setBusy] = useState(false);
   const [message,setMessage] = useState("");
-  const dirty = book && rows.some((r,i)=>r.owner!==book.rows[i].owner ||
-    JSON.stringify(r.absenceDates)!==JSON.stringify(book.rows[i].absenceDates) || fields.some(k=>r[k]!==book.rows[i][k]));
+  const [guest,setGuest]=useState(!!online?.guest);
+  const [savedGuest,setSavedGuest]=useState(!!online?.guest);
+  const dirty = book && (guest!==savedGuest || rows.some((r,i)=>r.owner!==book.rows[i].owner ||
+    JSON.stringify(r.absenceDates)!==JSON.stringify(book.rows[i].absenceDates) || fields.some(k=>r[k]!==book.rows[i][k])));
   const invalid = rows.filter(r=>!valid(r.assignment,20)||!valid(r.final_exam,30));
   useEffect(()=>{
     if (!dirty) return;
@@ -84,12 +86,16 @@ export default function GradeManager({online}:{online?:Online}) {
   async function publish() {
     if (!book || !online || invalid.length) return;
     const n=rows.filter(r=>r.owner).length;
-    if (!confirm("교수자 대장에 65명을 저장하고 확인한 계정 "+n+"명에게 각자의 현황을 반영합니다. 계정 연결을 해제한 학생의 조회는 중단됩니다. 저장할까요?")) return;
+    const notice=guest ? "학번과 이름을 모두 아는 사람은 로그인 없이 해당 성적을 확인할 수 있습니다. 65명의 결과를 개인별로 암호화해 Cloudflare에 반영합니다." :
+      "로그인 없는 성적 조회를 중지합니다.";
+    if (!confirm("교수자 대장에 저장하고 연결 계정 "+n+"명에게 반영합니다.\n"+notice+"\n저장할까요?")) return;
     setBusy(true);
     try {
-      await online.publish(rows);
+      const synced=await online.publish(rows,guest);
       setBook({data:new Uint8Array(),rows});
-      setMessage("서버 저장 완료 · 본인 조회 "+n+"명 · 계정 미연결 "+(rows.length-n)+"명");
+      setSavedGuest(guest);
+      setMessage(!synced ? "교수자 대장 저장 완료 · 비로그인 조회 중지됨. 조회 서버 반영에 실패했습니다. 다시 저장해 주세요." :
+        "서버 저장 완료 · "+(guest?"비로그인 조회 65명":"비로그인 조회 중지")+" · 계정 연결 "+n+"명");
     } catch { setMessage("저장되지 않았습니다. 수강생 계정 변경이나 다른 창의 저장 여부를 확인하고 새로고침해 주세요."); }
     finally {setBusy(false);}
   }
@@ -145,7 +151,9 @@ export default function GradeManager({online}:{online?:Online}) {
           <button className="gm-right" disabled={busy} onClick={close}>닫기</button>}
         {!online&&<button className="primary" disabled={busy||!!invalid.length} onClick={()=>void save()}>새 사본 저장</button>}
       </div>
-      {online && <p className="gm-tip"><strong>계정 확인 {rows.filter(r=>r.owner).length} / 65명</strong>　학번과 이름이 일치하는 후보입니다. 본인 이메일인지 확인한 뒤 선택하세요. 미연결 계정은 성적을 볼 수 없습니다.</p>}
+      {online && <p className="gm-tip"><label><input type="checkbox" checked={guest} disabled={busy}
+        onChange={e=>{setGuest(e.target.checked);setMessage("");}}/> <strong>로그인 없이 성적 조회 허용</strong></label>　학번과 이름을 모두 알면 해당 학생의 성적을 확인할 수 있습니다. 체크 상태는 서버 저장 시 반영됩니다.</p>}
+      {online && <p className="gm-tip"><strong>계정 연결 {rows.filter(r=>r.owner).length} / 65명</strong>　비로그인 조회에는 계정 연결이 필요 없습니다. 계정 연결 시 본인 이메일인지 확인하세요.</p>}
       {online && <p className="gm-tip">결석일을 누르면 해당 날짜를 출석으로 정정할 수 있습니다. 서버에 저장하기 전까지 학생별로 출결을 되돌릴 수 있습니다.</p>}
       <p className="gm-tip">과제 기록이나 사진 누락은 18점입니다. 미제출은 빈칸으로 두었습니다. 제출 상태와 점수는 따로 수정할 수 있습니다.</p>
       {invalid.length ? <button className="warn" onClick={()=>{reset();setFilter("점수 오류");}}>범위를 벗어난 점수 {invalid.length}건 확인하기</button>
